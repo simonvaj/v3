@@ -209,88 +209,6 @@ void v_vec3d_neg_inplace(f64* v)
   v[2] = -v[2];
 }
 
-/*** vec3f ************************************************************************************/
-
-void v_vec3f_set(f32* dst, f32* src)
-{
-	dst[0] = src[0];
-	dst[1] = src[1];
-	dst[2] = src[2];
-}
-
-void v_vec3f_set_zero(f32* v)
-{
-  v[0] = 0.0f;
-  v[1] = 0.0f;
-  v[2] = 0.0f;
-}
-
-void v_vec3f_add_inplace(f32* dst, f32* v)
-{
-  dst[0] += v[0];
-  dst[1] += v[1];
-  dst[2] += v[2];
-}
-
-void v_vec3f_add(f32* dst, f32* u, f32* v)
-{
-  dst[0] = u[0] + v[0];
-  dst[1] = u[1] + v[1];
-  dst[2] = u[2] + v[2];
-}
-
-void v_vec3f_sub(f32* dst, f32* u, f32* v)
-{
-  dst[0] = u[0] - v[0];
-  dst[1] = u[1] - v[1];
-  dst[2] = u[2] - v[2];
-}
-
-f32 v_vec3f_dot(f32* u, f32* v)
-{
-  f32 result = u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
-  return result;
-}
-
-void v_vec3f_cross(f32* dst, f32* u, f32* v)
-{
-  dst[0] = u[1] * v[2] - u[2] * v[1];
-  dst[1] = u[2] * v[0] - u[0] * v[2];
-  dst[2] = u[0] * v[1] - u[1] * v[0];
-}
-
-void v_vec3f_mul(f32* dst, f32* v, f32 s)
-{
-  dst[0] = v[0] * s;
-  dst[1] = v[1] * s;
-  dst[2] = v[2] * s;
-}
-
-f32 v_vec3f_dist2(f32* u, f32* v)
-{
-  f32 a0 = u[0] - v[0];
-  f32 a1 = u[1] - v[1];
-  f32 a2 = u[2] - v[2];
-  f32 result = a0 * a0 + a1 * a1 + a2 * a2;
-  return result;
-}
-
-f32 v_vec3f_length(f32* v)
-{
-  f64 x = v[0];
-  f64 y = v[1];
-  f64 z = v[2];
-  f32 result = (f32)v_sqrt(x * x + y * y + z * z);
-  return result;
-}
-
-void v_vec3f_neg_inplace(f32* v)
-{
-  v[0] = -v[0];
-  v[1] = -v[1];
-  v[2] = -v[2];
-}
-
 /*** vec2f ************************************************************************************/
 
 void v_vec2f_set(f32* dst, f32* src)
@@ -386,6 +304,166 @@ void v_vec2f_neg_inplace(f32* v)
 {
   v[0] = -v[0];
   v[1] = -v[1];
+}
+
+/*** vec3f ************************************************************************************/
+
+void v_vec3f_set(f32* dst, f32* src)
+{
+  dst[0] = src[0];
+  dst[1] = src[1];
+  dst[2] = src[2];
+}
+
+void v_vec3f_set_zero(f32* v)
+{
+  v[0] = 0.0f;
+  v[1] = 0.0f;
+  v[2] = 0.0f;
+}
+
+void v_vec3f_add_inplace(f32* dst, f32* v)
+{
+  dst[0] += v[0];
+  dst[1] += v[1];
+  dst[2] += v[2];
+}
+
+void v_vec3f_add(f32* dst, f32* u, f32* v)
+{
+  dst[0] = u[0] + v[0];
+  dst[1] = u[1] + v[1];
+  dst[2] = u[2] + v[2];
+}
+
+void v_vec3f_sub(f32* dst, f32* u, f32* v)
+{
+  dst[0] = u[0] - v[0];
+  dst[1] = u[1] - v[1];
+  dst[2] = u[2] - v[2];
+}
+
+f32 v_vec3f_dot(f32* u, f32* v)
+{
+  f32 result = u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+  return result;
+}
+
+void v_vec3f_cross(f32* dst, f32* u, f32* v)
+{
+  dst[0] = u[1] * v[2] - u[2] * v[1];
+  dst[1] = u[2] * v[0] - u[0] * v[2];
+  dst[2] = u[0] * v[1] - u[1] * v[0];
+}
+
+void v_vec3f_mul(f32* dst, f32* v, f32 s)
+{
+  dst[0] = v[0] * s;
+  dst[1] = v[1] * s;
+  dst[2] = v[2] * s;
+}
+
+f32 v_vec3f_dist2(f32* u, f32* v)
+{
+  f32 a0 = u[0] - v[0];
+  f32 a1 = u[1] - v[1];
+  f32 a2 = u[2] - v[2];
+  f32 result = a0 * a0 + a1 * a1 + a2 * a2;
+  return result;
+}
+
+f32 v_vec3f_length(f32* v)
+{
+  f64 x = v[0];
+  f64 y = v[1];
+  f64 z = v[2];
+  f32 result = (f32)v_sqrt(x * x + y * y + z * z);
+  return result;
+}
+
+void v_vec3f_neg_inplace(f32* v)
+{
+  v[0] = -v[0];
+  v[1] = -v[1];
+  v[2] = -v[2];
+}
+
+/*** vec4f ************************************************************************************/
+
+void v_vec4f_set(f32* dst, f32* src)
+{
+	dst[0] = src[0];
+	dst[1] = src[1];
+	dst[2] = src[2];
+	dst[3] = src[3];
+}
+
+void v_vec4f_set_zero(f32* v)
+{
+  v[0] = 0.0f;
+  v[1] = 0.0f;
+  v[2] = 0.0f;
+  v[3] = 0.0f;
+}
+
+void v_vec4f_add_inplace(f32* dst, f32* v)
+{
+  dst[0] += v[0];
+  dst[1] += v[1];
+  dst[2] += v[2];
+  dst[3] += v[3];
+}
+
+void v_vec4f_add(f32* dst, f32* u, f32* v)
+{
+  dst[0] = u[0] + v[0];
+  dst[1] = u[1] + v[1];
+  dst[2] = u[2] + v[2];
+  dst[3] = u[3] + v[3];
+}
+
+void v_vec4f_sub(f32* dst, f32* u, f32* v)
+{
+  dst[0] = u[0] - v[0];
+  dst[1] = u[1] - v[1];
+  dst[2] = u[2] - v[2];
+  dst[3] = u[3] - v[3];
+}
+
+void v_vec4f_mul(f32* dst, f32* v, f32 s)
+{
+  dst[0] = v[0] * s;
+  dst[1] = v[1] * s;
+  dst[2] = v[2] * s;
+  dst[3] = v[3] * s;
+}
+
+f32 v_vec4f_dist2(f32* u, f32* v)
+{
+  f32 a0 = u[0] - v[0];
+  f32 a1 = u[1] - v[1];
+  f32 a2 = u[2] - v[2];
+  f32 a3 = u[3] - v[3];
+  f32 result = a0 * a0 + a1 * a1 + a2 * a2 + a3 * a3;
+  return result;
+}
+
+f32 v_vec4f_length(f32* v)
+{
+  f64 x = v[0];
+  f64 y = v[1];
+  f64 z = v[2];
+  f64 w = v[3];
+  f32 result = (f32)v_sqrt(x * x + y * y + z * z + w * w);
+  return result;
+}
+
+void v_vec4f_neg_inplace(f32* v)
+{
+  v[0] = -v[0];
+  v[1] = -v[1];
+  v[2] = -v[2];
+  v[3] = -v[3];
 }
 
 /*** Matrix 4x4 ************************************************************************************/

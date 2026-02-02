@@ -31,6 +31,7 @@ static f64 v_eps = 1e-8;
 extern f64 v_sin(f64 x);
 extern f64 v_cos(f64 x);
 extern f64 v_tan(f64 x);
+extern void v_sincos(f64 x, f64* s, f64* c);
 
 f32 v_absf(f32 x);
 f32 v_clampf(f32 x, f32 min, f32 max);
@@ -91,20 +92,7 @@ void v_vec3d_mul(f64* dst, f64* v, f64 s);
 f64 v_vec3d_dist2(f64* u, f64* v);
 void v_vec3d_neg_inplace(f64* v);
 
-/*** vec3f ************************************************************************************/
-void v_vec3f_set(f32* dst, f32* src);
-void v_vec3f_set_zero(f32* v);
-void v_vec3f_add_inplace(f32* dst, f32* v);
-void v_vec3f_add(f32* dst, f32* u, f32* v);
-void v_vec3f_sub(f32* dst, f32* u, f32* v);
-f32 v_vec3f_dot(f32* u, f32* v);
-void v_vec3f_cross(f32* dst, f32* u, f32* v);
-void v_vec3f_mul(f32* dst, f32* v, f32 s);
-f32 v_vec3f_dist2(f32* u, f32* v);
-f32 v_vec3f_length(f32* v);
-void v_vec3f_neg_inplace(f32* v);
-
-/*** vec3f ************************************************************************************/
+/*** vec2f ************************************************************************************/
 void v_vec2f_set(f32* dst, f32* src);
 void v_vec2f_set_zero(f32* v);
 void v_vec2f_add_inplace(f32* dst, f32* v);
@@ -119,6 +107,22 @@ f32 v_vec2f_length(f32* v);
 void v_vec2f_normalize_inplace(f32* v);
 void v_vec2f_neg(f32* dst, f32* v);
 void v_vec2f_neg_inplace(f32* v);
+
+/*** vec3f ************************************************************************************/
+void v_vec3f_set(f32* dst, f32* src);
+void v_vec3f_set_zero(f32* v);
+void v_vec3f_add_inplace(f32* dst, f32* v);
+void v_vec3f_add(f32* dst, f32* u, f32* v);
+void v_vec3f_sub(f32* dst, f32* u, f32* v);
+f32 v_vec3f_dot(f32* u, f32* v);
+void v_vec3f_cross(f32* dst, f32* u, f32* v);
+void v_vec3f_mul(f32* dst, f32* v, f32 s);
+f32 v_vec3f_dist2(f32* u, f32* v);
+f32 v_vec3f_length(f32* v);
+void v_vec3f_neg_inplace(f32* v);
+
+/*** vec4f ************************************************************************************/
+void v_vec4f_set(f32* dst, f32* src);
 
 /*** Matrix 4x4 ************************************************************************************/
 void v_mat4f_identity(f32* mat);
